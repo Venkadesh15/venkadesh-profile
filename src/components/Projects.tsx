@@ -3,48 +3,53 @@ import { ExternalLink, Github, Brain, TrendingUp, BarChart3, Database, MessageSq
 const projects = [
   {
     title: 'Fake Voice Detection System',
-    description: 'Advanced ML/DL pipeline to detect AI-generated synthetic voices and deepfake audio using spectral analysis and neural networks.',
+    description: 'Built a system in Python to identify whether a voice is real (human) or fake (AI-generated) using Machine Learning and Deep Learning techniques. Extracted audio features using MFCCs and trained CNN and LSTM models for accurate detection.',
     icon: Brain,
-    techStack: ['Python', 'TensorFlow', 'Librosa', 'CNN', 'LSTM'],
-    github: '#',
+    techStack: ['Python', 'TensorFlow/Keras', 'Librosa', 'Streamlit', 'Scikit-learn', 'CNN', 'LSTM'],
+    github: 'https://github.com/venkadesh15',
     demo: '#',
     gradient: 'from-primary to-secondary',
+    duration: 'Dec 2024 - Jun 2025',
   },
   {
     title: 'Sales Forecasting with LSTM',
-    description: 'Time-series prediction model using Long Short-Term Memory networks for accurate sales forecasting and inventory optimization.',
+    description: 'Time-series prediction model using Long Short-Term Memory networks for accurate sales forecasting and inventory optimization with historical data analysis.',
     icon: TrendingUp,
     techStack: ['Python', 'Keras', 'LSTM', 'Pandas', 'Matplotlib'],
-    github: '#',
+    github: 'https://github.com/venkadesh15',
     demo: '#',
     gradient: 'from-secondary to-neon-pink',
+    duration: '2024',
   },
   {
     title: 'Business Intelligence Dashboard',
-    description: 'Interactive Power BI dashboard providing real-time insights, KPIs, and data-driven decision support for business analytics.',
+    description: 'Interactive Power BI dashboard providing real-time insights, KPIs, and data-driven decision support for business analytics with comprehensive data visualization.',
     icon: BarChart3,
-    techStack: ['Power BI', 'DAX', 'SQL', 'ETL', 'Data Modeling'],
-    github: '#',
+    techStack: ['Power BI', 'DAX', 'SQL', 'Excel', 'Data Modeling'],
+    github: 'https://github.com/venkadesh15',
     demo: '#',
     gradient: 'from-primary to-neon-pink',
+    duration: '2024',
   },
   {
     title: 'Banking CRUD API',
-    description: 'RESTful API built with FastAPI for banking operations including account management, transactions, and authentication.',
+    description: 'RESTful API built with FastAPI for banking operations including account management, transactions, and authentication with secure data handling.',
     icon: Database,
-    techStack: ['FastAPI', 'Python', 'PostgreSQL', 'JWT', 'Docker'],
-    github: '#',
+    techStack: ['FastAPI', 'Python', 'MySQL', 'REST API'],
+    github: 'https://github.com/venkadesh15',
     demo: '#',
     gradient: 'from-neon-pink to-primary',
+    duration: '2024',
   },
   {
     title: 'NLP Text Analysis Suite',
-    description: 'Comprehensive NLP toolkit featuring sentiment analysis, text classification, named entity recognition, and summarization.',
+    description: 'Comprehensive NLP toolkit featuring sentiment analysis, text classification, and text preprocessing capabilities for natural language understanding.',
     icon: MessageSquare,
-    techStack: ['Python', 'NLTK', 'SpaCy', 'Transformers', 'BERT'],
-    github: '#',
+    techStack: ['Python', 'NLTK', 'Scikit-learn', 'Pandas'],
+    github: 'https://github.com/venkadesh15',
     demo: '#',
     gradient: 'from-secondary to-primary',
+    duration: '2024',
   },
 ];
 
@@ -86,6 +91,11 @@ const Projects = () => {
                   </div>
                 </div>
 
+                {/* Duration Badge */}
+                <span className="absolute top-4 right-4 text-xs px-2 py-1 glass rounded-full text-muted-foreground">
+                  {project.duration}
+                </span>
+
                 {/* Content */}
                 <h3 className="text-xl font-display font-semibold text-foreground mb-3 group-hover:text-gradient transition-all">
                   {project.title}
@@ -96,7 +106,7 @@ const Projects = () => {
 
                 {/* Tech Stack */}
                 <div className="flex flex-wrap gap-2 mb-6">
-                  {project.techStack.map((tech) => (
+                  {project.techStack.slice(0, 4).map((tech) => (
                     <span
                       key={tech}
                       className="text-xs px-3 py-1 glass rounded-full border border-glass-border/30 text-muted-foreground group-hover:border-primary/30 group-hover:text-primary transition-colors"
@@ -104,12 +114,19 @@ const Projects = () => {
                       {tech}
                     </span>
                   ))}
+                  {project.techStack.length > 4 && (
+                    <span className="text-xs px-3 py-1 glass rounded-full border border-glass-border/30 text-muted-foreground">
+                      +{project.techStack.length - 4}
+                    </span>
+                  )}
                 </div>
 
                 {/* Links */}
                 <div className="flex gap-4">
                   <a
                     href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
                   >
                     <Github className="w-4 h-4" />
@@ -136,7 +153,7 @@ const Projects = () => {
         {/* View More */}
         <div className="text-center mt-12">
           <a
-            href="https://github.com/venkadesh"
+            href="https://github.com/venkadesh15"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 glass border border-primary/50 rounded-xl font-medium hover:neon-glow transition-all duration-300"

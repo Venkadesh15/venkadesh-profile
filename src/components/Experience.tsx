@@ -3,38 +3,45 @@ import { Briefcase, GraduationCap, Award } from 'lucide-react';
 const experiences = [
   {
     type: 'work',
-    title: 'AI/ML Intern',
-    company: 'Altair AICTE',
-    duration: 'Jan 2024 - Present',
-    description: 'Working on cutting-edge AI and Machine Learning projects, developing predictive models and implementing deep learning solutions for real-world applications.',
-    skills: ['Python', 'TensorFlow', 'Deep Learning', 'Data Analysis'],
+    title: 'Data Science Intern (Virtual)',
+    company: 'Altair (in collaboration with AICTE, EduSkills)',
+    duration: 'Jan 2025 - Mar 2025',
+    description: 'Gained practical experience in data analysis, visualization, and machine learning through real-world projects and case studies. Strengthened skills in Python, Excel, data preprocessing, and model development using industry-relevant tools and frameworks.',
+    skills: ['Python', 'Excel', 'Data Preprocessing', 'ML Models'],
   },
   {
     type: 'work',
-    title: 'Data Science Intern',
+    title: 'Data Science Intern (Virtual)',
     company: 'Internship Studio',
-    duration: 'Jun 2023 - Dec 2023',
-    description: 'Gained hands-on experience in data preprocessing, feature engineering, and building machine learning models. Contributed to multiple analytics projects.',
-    skills: ['Python', 'Pandas', 'Machine Learning', 'Visualization'],
+    duration: 'Aug 2024 - Sep 2024',
+    description: 'Performed data collection, cleaning, preprocessing, visualization, and exploratory data analysis using Python (Pandas, NumPy, Matplotlib, Seaborn). Built and evaluated machine learning models (regression, classification) and presented insights through dashboards and reports.',
+    skills: ['Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'ML'],
   },
 ];
 
 const education = [
   {
-    degree: 'B.Tech in AI & Data Science',
-    institution: 'University Name',
+    degree: 'B.Tech - Artificial Intelligence and Data Science',
+    institution: 'Dhanalakshmi Srinivasan Engineering College, Tamil Nadu',
     duration: '2021 - 2025',
-    cgpa: '8.5/10',
-    coursework: ['Machine Learning', 'Deep Learning', 'Data Structures', 'Statistics', 'NLP'],
+    cgpa: '8.1/10',
+    coursework: ['Machine Learning', 'Deep Learning', 'Data Warehousing', 'DSA', 'Probability & Statistics', 'SQL'],
   },
 ];
 
 const certifications = [
-  'Machine Learning Specialization - Coursera',
-  'Deep Learning with TensorFlow - Udemy',
-  'Python for Data Science - IBM',
-  'SQL for Data Analysis - DataCamp',
-  'Power BI Certification - Microsoft',
+  {
+    title: 'NPTEL - Data Analytics with Python',
+    description: 'Jan-Apr 2025 | 12-week course with top performer distinction',
+  },
+  {
+    title: 'AWS Academy Cloud Foundation',
+    description: '20 Hours | Amazon EC2 and cloud computing fundamentals',
+  },
+  {
+    title: 'National Level Workshop - Database & Data Analytics',
+    description: 'Apr 29-30, 2024 | K. Ramakrishnan College of Engineering',
+  },
 ];
 
 const Experience = () => {
@@ -151,10 +158,15 @@ const Experience = () => {
                 {certifications.map((cert, index) => (
                   <div
                     key={index}
-                    className="glass rounded-xl p-4 border border-glass-border/30 flex items-center gap-4 group hover:border-neon-pink/50 transition-all duration-300"
+                    className="glass rounded-xl p-4 border border-glass-border/30 group hover:border-neon-pink/50 transition-all duration-300"
                   >
-                    <div className="w-2 h-2 rounded-full bg-neon-pink group-hover:animate-pulse-glow" />
-                    <p className="text-sm text-foreground">{cert}</p>
+                    <div className="flex items-start gap-4">
+                      <div className="w-2 h-2 mt-2 rounded-full bg-neon-pink group-hover:animate-pulse-glow flex-shrink-0" />
+                      <div>
+                        <p className="text-sm font-medium text-foreground">{cert.title}</p>
+                        <p className="text-xs text-muted-foreground mt-1">{cert.description}</p>
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>

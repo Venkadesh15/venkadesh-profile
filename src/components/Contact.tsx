@@ -33,15 +33,14 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    { icon: Mail, label: 'Email', value: 'venkadesh@example.com', href: 'mailto:venkadesh@example.com' },
-    { icon: Phone, label: 'Phone', value: '+91 XXXXXXXXXX', href: 'tel:+91XXXXXXXXXX' },
-    { icon: MapPin, label: 'Location', value: 'India', href: '#' },
+    { icon: Mail, label: 'Email', value: 'collegevenkadesh@gmail.com', href: 'mailto:collegevenkadesh@gmail.com' },
+    { icon: Phone, label: 'Phone', value: '+91 8925324110', href: 'tel:+918925324110' },
+    { icon: MapPin, label: 'Location', value: 'Mayiladuthurai - 609805', href: '#' },
   ];
 
   const socialLinks = [
-    { icon: Github, href: 'https://github.com/venkadesh', label: 'GitHub' },
-    { icon: Linkedin, href: 'https://linkedin.com/in/venkadesh', label: 'LinkedIn' },
-    { icon: Twitter, href: 'https://twitter.com/venkadesh', label: 'Twitter' },
+    { icon: Github, href: 'https://github.com/venkadesh15', label: 'GitHub' },
+    { icon: Linkedin, href: 'https://linkedin.com/in/venkadesh-k-2003ai', label: 'LinkedIn' },
   ];
 
   return (
