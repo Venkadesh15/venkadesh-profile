@@ -1,0 +1,87 @@
+import { MapPin, Mail, Phone, Calendar } from 'lucide-react';
+
+const About = () => {
+  return (
+    <section id="about" className="section-wrapper relative">
+      <div className="container-custom">
+        {/* Section Header */}
+        <div className="text-center mb-16">
+          <span className="inline-block px-4 py-2 glass rounded-full text-sm font-medium text-primary border border-primary/30 mb-4">
+            About Me
+          </span>
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-gradient mb-4">
+            Who I Am
+          </h2>
+          <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full" />
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Image Section */}
+          <div className="relative group">
+            <div className="relative w-72 h-72 md:w-80 md:h-80 mx-auto">
+              {/* Glowing rings */}
+              <div className="absolute inset-0 rounded-full border-2 border-primary/30 animate-pulse-ring" />
+              <div className="absolute inset-4 rounded-full border border-secondary/40 animate-pulse-ring animation-delay-500" />
+              
+              {/* Profile placeholder with gradient */}
+              <div className="absolute inset-8 rounded-full bg-gradient-to-br from-primary/20 via-secondary/20 to-neon-pink/20 overflow-hidden">
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="text-8xl font-display font-bold text-gradient">VK</span>
+                </div>
+              </div>
+
+              {/* Floating badges */}
+              <div className="absolute -top-4 right-0 glass-strong px-4 py-2 rounded-xl animate-float text-sm font-medium">
+                🎓 B.Tech Final Year
+              </div>
+              <div className="absolute -bottom-4 left-0 glass-strong px-4 py-2 rounded-xl animate-float animation-delay-300 text-sm font-medium">
+                🔬 Data Scientist
+              </div>
+            </div>
+          </div>
+
+          {/* Content Section */}
+          <div className="space-y-6">
+            <div className="glass-strong rounded-2xl p-8 border border-glass-border/50 hologram">
+              <h3 className="text-2xl font-display font-semibold text-foreground mb-4">
+                Hello! I'm <span className="text-gradient">Venkadesh K</span>
+              </h3>
+              <p className="text-muted-foreground leading-relaxed mb-6">
+                A passionate and driven Data Scientist currently pursuing my final year of 
+                B.Tech in Artificial Intelligence & Data Science. I specialize in transforming 
+                complex data into actionable insights using cutting-edge Machine Learning and 
+                Deep Learning techniques.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                With hands-on experience in predictive modeling, neural networks, and 
+                data visualization, I am committed to leveraging AI to solve real-world 
+                challenges and create impactful solutions.
+              </p>
+            </div>
+
+            {/* Contact Cards */}
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { icon: Mail, label: 'Email', value: 'venkadesh@example.com' },
+                { icon: Phone, label: 'Phone', value: '+91 XXXXXXXXXX' },
+                { icon: MapPin, label: 'Location', value: 'India' },
+                { icon: Calendar, label: 'Availability', value: 'Open to Work' },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="glass rounded-xl p-4 border border-glass-border/30 transition-all duration-300 hover:border-primary/50 hover:neon-glow group"
+                >
+                  <item.icon className="w-5 h-5 text-primary mb-2 group-hover:scale-110 transition-transform" />
+                  <p className="text-xs text-muted-foreground">{item.label}</p>
+                  <p className="text-sm font-medium text-foreground truncate">{item.value}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;
