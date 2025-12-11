@@ -47,25 +47,25 @@ const About = () => {
                 Hello! I'm <span className="text-gradient">Venkadesh K</span>
               </h3>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                A passionate and driven Data Scientist currently pursuing my final year of 
-                B.Tech in Artificial Intelligence & Data Science. I specialize in transforming 
-                complex data into actionable insights using cutting-edge Machine Learning and 
-                Deep Learning techniques.
+                Final-year B.Tech Artificial Intelligence and Data Science student with hands-on 
+                experience in data analysis, visualization, and machine learning through academic 
+                projects and internships. Proficient in Python, SQL, Excel, and industry-standard 
+                frameworks, with a strong foundation in predictive modeling and deep learning.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                With hands-on experience in predictive modeling, neural networks, and 
-                data visualization, I am committed to leveraging AI to solve real-world 
-                challenges and create impactful solutions.
+                Adept at solving problems, delivering data-driven insights, and continuously 
+                learning emerging technologies. Passionate about leveraging AI to create 
+                impactful solutions for real-world challenges.
               </p>
             </div>
 
             {/* Contact Cards */}
             <div className="grid grid-cols-2 gap-4">
               {[
-                { icon: Mail, label: 'Email', value: 'venkadesh@example.com' },
-                { icon: Phone, label: 'Phone', value: '+91 XXXXXXXXXX' },
-                { icon: MapPin, label: 'Location', value: 'India' },
-                { icon: Calendar, label: 'Availability', value: 'Open to Work' },
+                { icon: Mail, label: 'Email', value: 'collegevenkadesh@gmail.com' },
+                { icon: Phone, label: 'Phone', value: '+91 8925324110' },
+                { icon: MapPin, label: 'Location', value: 'Mayiladuthurai, TN' },
+                { icon: Calendar, label: 'DOB', value: '15-01-2003' },
               ].map((item) => (
                 <div
                   key={item.label}

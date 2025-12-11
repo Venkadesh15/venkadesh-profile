@@ -4,43 +4,43 @@ const skillCategories = [
   {
     title: 'Programming',
     skills: [
-      { name: 'Python', level: 95 },
-      { name: 'SQL', level: 90 },
-      { name: 'R', level: 75 },
+      { name: 'Python', level: 90 },
+      { name: 'SQL', level: 85 },
+      { name: 'MySQL', level: 80 },
     ],
   },
   {
-    title: 'Machine Learning',
+    title: 'Data Science',
     skills: [
-      { name: 'Scikit-Learn', level: 92 },
-      { name: 'TensorFlow', level: 88 },
-      { name: 'Keras', level: 85 },
-      { name: 'PyTorch', level: 80 },
-    ],
-  },
-  {
-    title: 'Data Tools',
-    skills: [
-      { name: 'Pandas', level: 95 },
-      { name: 'NumPy', level: 92 },
-      { name: 'Matplotlib', level: 88 },
-      { name: 'Seaborn', level: 85 },
+      { name: 'Pandas', level: 90 },
+      { name: 'NumPy', level: 88 },
+      { name: 'Scikit-learn', level: 85 },
+      { name: 'Matplotlib', level: 85 },
     ],
   },
   {
     title: 'Visualization',
     skills: [
-      { name: 'Power BI', level: 90 },
-      { name: 'Tableau', level: 85 },
-      { name: 'Plotly', level: 80 },
+      { name: 'Power BI', level: 85 },
+      { name: 'Tableau', level: 80 },
+      { name: 'Excel', level: 90 },
+    ],
+  },
+  {
+    title: 'Soft Skills',
+    skills: [
+      { name: 'Problem-Solving', level: 92 },
+      { name: 'Analytical Thinking', level: 90 },
+      { name: 'Teamwork', level: 88 },
+      { name: 'Continuous Learning', level: 95 },
     ],
   },
 ];
 
 const techBadges = [
   'Python', 'SQL', 'Machine Learning', 'Deep Learning', 'TensorFlow', 
-  'Keras', 'PyTorch', 'Pandas', 'NumPy', 'Scikit-Learn', 'Power BI', 
-  'Tableau', 'FastAPI', 'NLP', 'Computer Vision', 'Data Analytics',
+  'Keras', 'Pandas', 'NumPy', 'Scikit-Learn', 'Power BI', 
+  'Tableau', 'Excel', 'MySQL', 'Data Analytics', 'Matplotlib', 'Seaborn',
 ];
 
 const Skills = () => {
@@ -125,10 +125,10 @@ const Skills = () => {
         {/* Hologram Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16">
           {[
-            { value: '10+', label: 'Projects' },
-            { value: '2+', label: 'Internships' },
-            { value: '5+', label: 'Certifications' },
-            { value: '95%', label: 'Accuracy Avg' },
+            { value: '5+', label: 'Projects' },
+            { value: '2', label: 'Internships' },
+            { value: '3+', label: 'Certifications' },
+            { value: '8.1', label: 'CGPA' },
           ].map((stat) => (
             <div
               key={stat.label}

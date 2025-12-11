@@ -3,9 +3,9 @@ import { Github, Linkedin, Mail, ChevronDown } from 'lucide-react';
 
 const roles = [
   'Data Scientist',
-  'AI Engineer',
-  'Machine Learning Specialist',
-  'Deep Learning Enthusiast',
+  'AI & Data Science Engineer',
+  'Machine Learning Enthusiast',
+  'Deep Learning Practitioner',
   'Data Analytics Expert',
 ];
 
@@ -89,9 +89,9 @@ const Hero = () => {
         </div>
 
         {/* Subtitle */}
-        <p className="opacity-0 animate-fade-in animation-delay-500 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
-          Final Year B.Tech AI & Data Science Student crafting intelligent solutions 
-          through Machine Learning, Deep Learning, and Data Analytics
+        <p className="opacity-0 animate-fade-in animation-delay-500 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-10">
+          Final-year B.Tech AI & Data Science student with hands-on experience in data analysis, 
+          visualization, and machine learning. Proficient in Python, SQL, and industry-standard frameworks.
         </p>
 
         {/* CTA Buttons */}
@@ -114,9 +114,9 @@ const Hero = () => {
         {/* Social Links */}
         <div className="opacity-0 animate-fade-in animation-delay-1000 flex items-center justify-center gap-6">
           {[
-            { icon: Github, href: 'https://github.com/venkadesh', label: 'GitHub' },
-            { icon: Linkedin, href: 'https://linkedin.com/in/venkadesh', label: 'LinkedIn' },
-            { icon: Mail, href: 'mailto:venkadesh@example.com', label: 'Email' },
+            { icon: Github, href: 'https://github.com/venkadesh15', label: 'GitHub' },
+            { icon: Linkedin, href: 'https://linkedin.com/in/venkadesh-k-2003ai', label: 'LinkedIn' },
+            { icon: Mail, href: 'mailto:collegevenkadesh@gmail.com', label: 'Email' },
           ].map((social) => (
             <a
               key={social.label}

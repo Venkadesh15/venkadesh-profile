@@ -21,7 +21,7 @@ const Footer = () => {
 
           {/* Copyright */}
           <p className="text-sm text-muted-foreground flex items-center gap-2">
-            Crafted with <Heart className="w-4 h-4 text-neon-pink animate-pulse" /> by Venkadesh K • © 2025
+            Designed with <Heart className="w-4 h-4 text-neon-pink animate-pulse" /> by Venkadesh K • © 2025
           </p>
 
           {/* Back to Top */}
