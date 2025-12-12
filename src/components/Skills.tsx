@@ -3,36 +3,42 @@ import { useState } from 'react';
 const skillCategories = [
   {
     title: 'Programming',
+    icon: '💻',
     skills: [
-      { name: 'Python', level: 90 },
-      { name: 'SQL', level: 85 },
-      { name: 'MySQL', level: 80 },
+      { name: 'Python', level: 90, icon: '🐍' },
+      { name: 'SQL', level: 85, icon: '🗃️' },
+      { name: 'MySQL', level: 80, icon: '🐬' },
     ],
   },
   {
     title: 'Data Science',
+    icon: '🔬',
     skills: [
-      { name: 'Pandas', level: 90 },
-      { name: 'NumPy', level: 88 },
-      { name: 'Scikit-learn', level: 85 },
-      { name: 'Matplotlib', level: 85 },
+      { name: 'Pandas', level: 90, icon: '🐼' },
+      { name: 'NumPy', level: 88, icon: '🔢' },
+      { name: 'Scikit-learn', level: 85, icon: '🤖' },
+      { name: 'TensorFlow/Keras', level: 82, icon: '🧠' },
+      { name: 'Matplotlib', level: 85, icon: '📊' },
     ],
   },
   {
     title: 'Visualization',
+    icon: '📈',
     skills: [
-      { name: 'Power BI', level: 85 },
-      { name: 'Tableau', level: 80 },
-      { name: 'Excel', level: 90 },
+      { name: 'Power BI', level: 85, icon: '📊' },
+      { name: 'Tableau', level: 80, icon: '📉' },
+      { name: 'Excel', level: 90, icon: '📗' },
+      { name: 'Seaborn', level: 82, icon: '🎨' },
     ],
   },
   {
     title: 'Soft Skills',
+    icon: '🎯',
     skills: [
-      { name: 'Problem-Solving', level: 92 },
-      { name: 'Analytical Thinking', level: 90 },
-      { name: 'Teamwork', level: 88 },
-      { name: 'Continuous Learning', level: 95 },
+      { name: 'Problem-Solving', level: 92, icon: '🧩' },
+      { name: 'Analytical Thinking', level: 90, icon: '🔍' },
+      { name: 'Teamwork', level: 88, icon: '🤝' },
+      { name: 'Continuous Learning', level: 95, icon: '📚' },
     ],
   },
 ];
@@ -83,12 +89,13 @@ const Skills = () => {
             <button
               key={category.title}
               onClick={() => setActiveCategory(index)}
-              className={`px-6 py-3 rounded-xl font-medium transition-all duration-300 ${
+              className={`px-6 py-3 rounded-xl font-medium transition-all duration-300 flex items-center gap-2 ${
                 activeCategory === index
                   ? 'bg-primary text-primary-foreground neon-glow'
                   : 'glass border border-glass-border/50 hover:border-primary/50'
               }`}
             >
+              <span className="text-lg">{category.icon}</span>
               {category.title}
             </button>
           ))}
@@ -103,9 +110,12 @@ const Skills = () => {
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <div className="flex justify-between items-center mb-4">
-                <h4 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
-                  {skill.name}
-                </h4>
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">{skill.icon}</span>
+                  <h4 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
+                    {skill.name}
+                  </h4>
+                </div>
                 <span className="text-2xl font-display font-bold text-gradient">
                   {skill.level}%
                 </span>

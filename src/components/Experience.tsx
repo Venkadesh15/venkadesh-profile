@@ -1,4 +1,4 @@
-import { Briefcase, GraduationCap, Award, ExternalLink } from 'lucide-react';
+import { Briefcase, GraduationCap, Award, ExternalLink, Cloud, Database, BarChart3, Brain } from 'lucide-react';
 
 const experiences = [
   {
@@ -21,9 +21,11 @@ const experiences = [
 
 const education = [
   {
-    degree: 'B.Tech - Artificial Intelligence and Data Science',
-    institution: 'Dhanalakshmi Srinivasan Engineering College, Tamil Nadu',
-    duration: '2021 - 2025',
+    degree: 'Bachelor of Technology (B.Tech)',
+    specialization: 'Artificial Intelligence and Data Science',
+    institution: 'Dhanalakshmi Srinivasan Engineering College',
+    location: 'Tamil Nadu, India',
+    batch: '2022 - 2026',
     cgpa: '8.1/10',
     coursework: ['Machine Learning', 'Deep Learning', 'Data Warehousing', 'DSA', 'Probability & Statistics', 'SQL'],
   },
@@ -34,25 +36,37 @@ const certifications = [
     title: 'NPTEL - Data Analytics with Python',
     description: 'Jan-Apr 2025 | 12-week course with top performer distinction',
     url: 'https://archive.nptel.ac.in/content/noc/NOC25/SEM1/Ecertificates/106/noc25-cs17/Course/NPTEL25CS17S115450011104287029.pdf',
-    icon: '📊',
+    Icon: BarChart3,
+    color: 'text-primary',
+    bgColor: 'bg-primary/20',
+    borderColor: 'border-primary/40',
   },
   {
     title: 'Altair + AICTE Internship Certificate',
     description: 'Data Science Internship | Jan-Mar 2025',
     url: 'https://aictecert.eduskillsfoundation.org/pages/home/verify.php?cert=8c834ffcac2a3ba7ef357b1f1e0d5417',
-    icon: '🎓',
+    Icon: Brain,
+    color: 'text-secondary',
+    bgColor: 'bg-secondary/20',
+    borderColor: 'border-secondary/40',
   },
   {
     title: 'Internship Studio - Data Science',
     description: 'Data Science Internship | Aug-Sep 2024',
     url: 'https://cit2.internshipstudio.com/certificates/validate_certificate.php?verify=ISDSCI497206',
-    icon: '📜',
+    Icon: Database,
+    color: 'text-neon-pink',
+    bgColor: 'bg-neon-pink/20',
+    borderColor: 'border-neon-pink/40',
   },
   {
     title: 'AWS Academy Cloud Foundation',
     description: '20 Hours | Amazon EC2 and cloud computing fundamentals',
     url: 'https://www.credly.com/go/R8PtRmnL',
-    icon: '☁️',
+    Icon: Cloud,
+    color: 'text-orange-400',
+    bgColor: 'bg-orange-400/20',
+    borderColor: 'border-orange-400/40',
   },
 ];
 
@@ -136,18 +150,28 @@ const Experience = () => {
                   key={index}
                   className="glass-strong rounded-2xl p-6 border border-glass-border/50 hover:border-secondary/50 transition-all duration-300 hover:neon-glow-purple"
                 >
-                  <h4 className="text-lg font-semibold text-foreground mb-1">{edu.degree}</h4>
-                  <p className="text-secondary font-medium mb-2">{edu.institution}</p>
-                  <div className="flex items-center gap-4 mb-4 text-sm text-muted-foreground">
-                    <span>{edu.duration}</span>
-                    <span>•</span>
-                    <span className="text-primary font-semibold">CGPA: {edu.cgpa}</span>
+                  <div className="flex items-start justify-between mb-3">
+                    <div>
+                      <h4 className="text-xl font-bold text-foreground">{edu.degree}</h4>
+                      <p className="text-lg text-gradient font-semibold">{edu.specialization}</p>
+                    </div>
+                    <span className="px-3 py-1 glass rounded-full text-xs font-bold text-secondary border border-secondary/30">
+                      Batch {edu.batch}
+                    </span>
                   </div>
+                  <p className="text-muted-foreground mb-1">{edu.institution}</p>
+                  <p className="text-sm text-muted-foreground/70 mb-3">{edu.location}</p>
+                  <div className="flex items-center gap-4 mb-4">
+                    <span className="px-4 py-2 bg-primary/20 rounded-lg text-primary font-bold border border-primary/30">
+                      CGPA: {edu.cgpa}
+                    </span>
+                  </div>
+                  <p className="text-xs text-muted-foreground mb-2 uppercase tracking-wider">Key Coursework</p>
                   <div className="flex flex-wrap gap-2">
                     {edu.coursework.map((course) => (
                       <span
                         key={course}
-                        className="text-xs px-3 py-1 glass rounded-full border border-glass-border/30"
+                        className="text-xs px-3 py-1.5 glass rounded-full border border-glass-border/30 hover:border-secondary/50 transition-colors"
                       >
                         {course}
                       </span>
@@ -173,15 +197,15 @@ const Experience = () => {
                     href={cert.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="glass rounded-xl p-4 border border-glass-border/30 group hover:border-neon-pink/50 transition-all duration-300 cursor-pointer block hover:neon-glow-pink hover:scale-[1.02]"
+                    className="glass rounded-xl p-4 border border-glass-border/30 group hover:border-primary/50 transition-all duration-300 cursor-pointer block hover:neon-glow hover:scale-[1.02]"
                   >
                     <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-full bg-neon-pink/20 flex items-center justify-center text-xl group-hover:scale-110 transition-transform flex-shrink-0 border border-neon-pink/40">
-                        {cert.icon}
+                      <div className={`w-12 h-12 rounded-xl ${cert.bgColor} flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0 border ${cert.borderColor}`}>
+                        <cert.Icon className={`w-6 h-6 ${cert.color}`} />
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center gap-2">
-                          <p className="text-sm font-medium text-foreground group-hover:text-neon-pink transition-colors">{cert.title}</p>
+                          <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">{cert.title}</p>
                           <ExternalLink className="w-3 h-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
                         </div>
                         <p className="text-xs text-muted-foreground mt-1">{cert.description}</p>
