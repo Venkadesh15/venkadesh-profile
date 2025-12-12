@@ -49,16 +49,20 @@ const About = () => {
               <h3 className="text-2xl font-display font-semibold text-foreground mb-4">
                 Hello! I'm <span className="text-gradient">Venkadesh K</span>
               </h3>
-              <p className="text-muted-foreground leading-relaxed mb-6">
-                Final-year B.Tech Artificial Intelligence and Data Science student with hands-on 
-                experience in data analysis, visualization, and machine learning through academic 
-                projects and internships. Proficient in Python, SQL, Excel, and industry-standard 
-                frameworks, with a strong foundation in predictive modeling and deep learning.
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Aspiring <span className="text-primary font-medium">Data Scientist</span> and final-year 
+                <span className="text-secondary font-medium"> B.Tech AI & Data Science</span> student (Batch 2022–2026) 
+                with demonstrated expertise in <span className="text-foreground">data analysis, machine learning, 
+                and predictive modeling</span> through hands-on internships and impactful projects.
+              </p>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Proficient in <span className="text-foreground">Python, SQL, TensorFlow/Keras, Pandas, and Power BI</span>, 
+                with a proven ability to transform complex datasets into actionable business insights. 
+                Experienced in building end-to-end ML pipelines, from data preprocessing to model deployment.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                Adept at solving problems, delivering data-driven insights, and continuously 
-                learning emerging technologies. Passionate about leveraging AI to create 
-                impactful solutions for real-world challenges.
+                Passionate about solving real-world problems using AI, continuously expanding technical skills, 
+                and delivering data-driven solutions that create measurable impact.
               </p>
             </div>
 
