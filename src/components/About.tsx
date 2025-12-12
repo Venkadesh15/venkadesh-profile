@@ -1,4 +1,5 @@
 import { MapPin, Mail, Phone, Calendar } from 'lucide-react';
+import profilePhoto from '@/assets/profile-photo.jpg';
 
 const About = () => {
   return (
@@ -23,11 +24,13 @@ const About = () => {
               <div className="absolute inset-0 rounded-full border-2 border-primary/30 animate-pulse-ring" />
               <div className="absolute inset-4 rounded-full border border-secondary/40 animate-pulse-ring animation-delay-500" />
               
-              {/* Profile placeholder with gradient */}
-              <div className="absolute inset-8 rounded-full bg-gradient-to-br from-primary/20 via-secondary/20 to-neon-pink/20 overflow-hidden">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-8xl font-display font-bold text-gradient">VK</span>
-                </div>
+              {/* Profile Image */}
+              <div className="absolute inset-8 rounded-full bg-gradient-to-br from-primary/20 via-secondary/20 to-neon-pink/20 overflow-hidden border-2 border-primary/40">
+                <img 
+                  src={profilePhoto} 
+                  alt="Venkadesh K" 
+                  className="w-full h-full object-cover"
+                />
               </div>
 
               {/* Floating badges */}

@@ -1,4 +1,4 @@
-import { Briefcase, GraduationCap, Award } from 'lucide-react';
+import { Briefcase, GraduationCap, Award, ExternalLink } from 'lucide-react';
 
 const experiences = [
   {
@@ -33,14 +33,26 @@ const certifications = [
   {
     title: 'NPTEL - Data Analytics with Python',
     description: 'Jan-Apr 2025 | 12-week course with top performer distinction',
+    url: 'https://archive.nptel.ac.in/content/noc/NOC25/SEM1/Ecertificates/106/noc25-cs17/Course/NPTEL25CS17S115450011104287029.pdf',
+    icon: '📊',
+  },
+  {
+    title: 'Altair + AICTE Internship Certificate',
+    description: 'Data Science Internship | Jan-Mar 2025',
+    url: 'https://aictecert.eduskillsfoundation.org/pages/home/verify.php?cert=8c834ffcac2a3ba7ef357b1f1e0d5417',
+    icon: '🎓',
+  },
+  {
+    title: 'Internship Studio - Data Science',
+    description: 'Data Science Internship | Aug-Sep 2024',
+    url: 'https://cit2.internshipstudio.com/certificates/validate_certificate.php?verify=ISDSCI497206',
+    icon: '📜',
   },
   {
     title: 'AWS Academy Cloud Foundation',
     description: '20 Hours | Amazon EC2 and cloud computing fundamentals',
-  },
-  {
-    title: 'National Level Workshop - Database & Data Analytics',
-    description: 'Apr 29-30, 2024 | K. Ramakrishnan College of Engineering',
+    url: 'https://www.credly.com/go/R8PtRmnL',
+    icon: '☁️',
   },
 ];
 
@@ -156,18 +168,26 @@ const Experience = () => {
 
               <div className="space-y-3">
                 {certifications.map((cert, index) => (
-                  <div
+                  <a
                     key={index}
-                    className="glass rounded-xl p-4 border border-glass-border/30 group hover:border-neon-pink/50 transition-all duration-300"
+                    href={cert.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="glass rounded-xl p-4 border border-glass-border/30 group hover:border-neon-pink/50 transition-all duration-300 cursor-pointer block hover:neon-glow-pink hover:scale-[1.02]"
                   >
                     <div className="flex items-start gap-4">
-                      <div className="w-2 h-2 mt-2 rounded-full bg-neon-pink group-hover:animate-pulse-glow flex-shrink-0" />
-                      <div>
-                        <p className="text-sm font-medium text-foreground">{cert.title}</p>
+                      <div className="w-10 h-10 rounded-full bg-neon-pink/20 flex items-center justify-center text-xl group-hover:scale-110 transition-transform flex-shrink-0 border border-neon-pink/40">
+                        {cert.icon}
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2">
+                          <p className="text-sm font-medium text-foreground group-hover:text-neon-pink transition-colors">{cert.title}</p>
+                          <ExternalLink className="w-3 h-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+                        </div>
                         <p className="text-xs text-muted-foreground mt-1">{cert.description}</p>
                       </div>
                     </div>
-                  </div>
+                  </a>
                 ))}
               </div>
             </div>
