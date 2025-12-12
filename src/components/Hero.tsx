@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Github, Linkedin, Mail, ChevronDown } from 'lucide-react';
+import { Github, Linkedin, Mail, ChevronDown, Download } from 'lucide-react';
 
 const roles = [
   'Data Scientist',
@@ -102,6 +102,14 @@ const Hero = () => {
           >
             <span className="relative z-10">View My Work</span>
             <div className="absolute inset-0 bg-gradient-to-r from-primary via-secondary to-primary bg-[length:200%_100%] animate-gradient-shift opacity-0 group-hover:opacity-100 transition-opacity" />
+          </a>
+          <a
+            href="/resume/VENKADESH_K_resume.pdf"
+            download
+            className="group flex items-center gap-2 px-8 py-4 glass border-2 border-secondary/50 font-semibold rounded-xl transition-all duration-300 hover:border-secondary hover:neon-glow-purple hover:scale-105"
+          >
+            <Download className="w-5 h-5" />
+            Download Resume
           </a>
           <a
             href="#contact"
