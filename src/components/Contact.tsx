@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Send, Mail, Phone, MapPin, Github, Linkedin } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { supabase } from '@/integrations/supabase/client';
+
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mjknnwgk';
 
 const Contact = () => {
   const { toast } = useToast();
@@ -11,7 +12,6 @@ const Contact = () => {
     subject: '',
     message: '',
   });
-  const [honeypot, setHoneypot] = useState(''); // Bot trap field
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -23,20 +23,28 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
-      const { data, error } = await supabase.functions.invoke('send-contact-email', {
-        body: { ...formData, _honeypot: honeypot },
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.subject ? `[${formData.subject}] ${formData.message}` : formData.message,
+        }),
       });
 
-      if (error) throw error;
+      if (!response.ok) throw new Error('Failed to send');
 
       toast({
-        title: 'Message Sent!',
+        title: 'Message sent successfully',
         description: "Thank you for reaching out. I'll get back to you soon!",
       });
 
       setFormData({ name: '', email: '', subject: '', message: '' });
-    } catch (error: any) {
-      console.error('Error sending message:', error);
+    } catch (error) {
       toast({
         title: 'Error',
         description: 'Failed to send message. Please try again.',
@@ -128,17 +136,6 @@ const Contact = () => {
 
           {/* Contact Form */}
           <form onSubmit={handleSubmit} className="glass-strong rounded-2xl p-8 border border-glass-border/50">
-            {/* Honeypot field - hidden from users, bots will fill it */}
-            <input
-              type="text"
-              name="_honeypot"
-              value={honeypot}
-              onChange={(e) => setHoneypot(e.target.value)}
-              className="absolute opacity-0 pointer-events-none"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-            />
             <div className="space-y-6">
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
