@@ -11,6 +11,7 @@ const Contact = () => {
     subject: '',
     message: '',
   });
+  const [honeypot, setHoneypot] = useState(''); // Bot trap field
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -23,7 +24,7 @@ const Contact = () => {
 
     try {
       const { data, error } = await supabase.functions.invoke('send-contact-email', {
-        body: formData,
+        body: { ...formData, _honeypot: honeypot },
       });
 
       if (error) throw error;
@@ -127,6 +128,17 @@ const Contact = () => {
 
           {/* Contact Form */}
           <form onSubmit={handleSubmit} className="glass-strong rounded-2xl p-8 border border-glass-border/50">
+            {/* Honeypot field - hidden from users, bots will fill it */}
+            <input
+              type="text"
+              name="_honeypot"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              className="absolute opacity-0 pointer-events-none"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
             <div className="space-y-6">
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>

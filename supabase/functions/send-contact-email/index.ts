@@ -35,6 +35,7 @@ interface ContactFormRequest {
   email: string;
   subject: string;
   message: string;
+  _honeypot?: string; // Bot trap field
 }
 
 const handler = async (req: Request): Promise<Response> => {
@@ -61,7 +62,17 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
 
-    const { name, email, subject, message }: ContactFormRequest = await req.json();
+    const { name, email, subject, message, _honeypot }: ContactFormRequest = await req.json();
+
+    // Check honeypot - if filled, it's a bot
+    if (_honeypot && _honeypot.length > 0) {
+      console.log(`Bot detected via honeypot from IP: ${clientIP}`);
+      // Return success to trick the bot, but don't send email
+      return new Response(JSON.stringify({ success: true }), {
+        status: 200,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
 
     console.log("Received contact form submission:", { name, email, subject, ip: clientIP });
 
