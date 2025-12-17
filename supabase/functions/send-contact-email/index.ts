@@ -30,6 +30,16 @@ function isRateLimited(ip: string): boolean {
   return false;
 }
 
+// HTML escape function to prevent XSS in email templates
+function escapeHtml(unsafe: string): string {
+  return unsafe
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#x27;");
+}
+
 interface ContactFormRequest {
   name: string;
   email: string;
@@ -76,6 +86,12 @@ const handler = async (req: Request): Promise<Response> => {
 
     console.log("Received contact form submission:", { name, email, subject, ip: clientIP });
 
+    // Sanitize all user inputs to prevent XSS
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safeSubject = escapeHtml(subject);
+    const safeMessage = escapeHtml(message);
+
     // Send email using Resend API directly
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -86,7 +102,7 @@ const handler = async (req: Request): Promise<Response> => {
       body: JSON.stringify({
         from: "Portfolio Contact <onboarding@resend.dev>",
         to: ["venkadeshkomal15@gmail.com"],
-        subject: `Portfolio Contact: ${subject}`,
+        subject: `Portfolio Contact: ${safeSubject}`,
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
             <h2 style="color: #00FFFF; border-bottom: 2px solid #8A2BE2; padding-bottom: 10px;">
@@ -94,14 +110,14 @@ const handler = async (req: Request): Promise<Response> => {
             </h2>
             
             <div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin: 20px 0;">
-              <p style="margin: 0 0 10px 0;"><strong>From:</strong> ${name}</p>
-              <p style="margin: 0 0 10px 0;"><strong>Email:</strong> ${email}</p>
-              <p style="margin: 0;"><strong>Subject:</strong> ${subject}</p>
+              <p style="margin: 0 0 10px 0;"><strong>From:</strong> ${safeName}</p>
+              <p style="margin: 0 0 10px 0;"><strong>Email:</strong> ${safeEmail}</p>
+              <p style="margin: 0;"><strong>Subject:</strong> ${safeSubject}</p>
             </div>
             
             <div style="background: #1A1F2E; color: #ffffff; padding: 20px; border-radius: 10px;">
               <h3 style="color: #00FFFF; margin-top: 0;">Message:</h3>
-              <p style="white-space: pre-wrap; line-height: 1.6;">${message}</p>
+              <p style="white-space: pre-wrap; line-height: 1.6;">${safeMessage}</p>
             </div>
             
             <p style="color: #888; font-size: 12px; margin-top: 20px; text-align: center;">
