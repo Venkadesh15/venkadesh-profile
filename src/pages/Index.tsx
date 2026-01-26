@@ -1,36 +1,51 @@
-import Navigation from '@/components/Navigation';
-import ParticleBackground from '@/components/ParticleBackground';
-import Hero from '@/components/Hero';
-import About from '@/components/About';
-import Skills from '@/components/Skills';
-import Experience from '@/components/Experience';
-import Projects from '@/components/Projects';
-import Blog from '@/components/Blog';
-import Contact from '@/components/Contact';
-import Footer from '@/components/Footer';
+import { useState } from 'react';
+import Sidebar from '@/components/Sidebar';
+import TabNavigation from '@/components/TabNavigation';
+import AboutTab from '@/components/tabs/AboutTab';
+import ResumeTab from '@/components/tabs/ResumeTab';
+import PortfolioTab from '@/components/tabs/PortfolioTab';
+import BlogTab from '@/components/tabs/BlogTab';
+import ContactTab from '@/components/tabs/ContactTab';
 
 const Index = () => {
+  const [activeTab, setActiveTab] = useState('about');
+
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case 'about':
+        return <AboutTab />;
+      case 'resume':
+        return <ResumeTab />;
+      case 'portfolio':
+        return <PortfolioTab />;
+      case 'blog':
+        return <BlogTab />;
+      case 'contact':
+        return <ContactTab />;
+      default:
+        return <AboutTab />;
+    }
+  };
+
   return (
-    <div className="relative min-h-screen bg-background overflow-x-hidden">
-      {/* Particle Background */}
-      <ParticleBackground />
+    <div className="min-h-screen bg-background py-8 px-4 lg:py-12 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col lg:flex-row gap-8">
+          {/* Sidebar - Profile Card */}
+          <Sidebar />
 
-      {/* Navigation */}
-      <Navigation />
+          {/* Main Content */}
+          <main className="flex-1 min-w-0">
+            {/* Tab Navigation */}
+            <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
 
-      {/* Main Content */}
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Blog />
-        <Contact />
-      </main>
-
-      {/* Footer */}
-      <Footer />
+            {/* Tab Content */}
+            <div className="content-card">
+              {renderTabContent()}
+            </div>
+          </main>
+        </div>
+      </div>
     </div>
   );
 };
