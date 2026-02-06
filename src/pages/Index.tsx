@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import Sidebar from '@/components/Sidebar';
 import TabNavigation from '@/components/TabNavigation';
+import ThemeToggle from '@/components/ThemeToggle';
 import AboutTab from '@/components/tabs/AboutTab';
 import ResumeTab from '@/components/tabs/ResumeTab';
 import PortfolioTab from '@/components/tabs/PortfolioTab';
@@ -46,8 +47,11 @@ const Index = () => {
 
           {/* Main Content */}
           <main className="flex-1 min-w-0 relative z-0">
-            {/* Tab Navigation */}
-            <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
+            {/* Header with Tab Navigation and Theme Toggle */}
+            <div className="flex items-center justify-between gap-4 mb-8">
+              <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
+              <ThemeToggle />
+            </div>
 
             {/* Tab Content */}
             <div className="content-card">

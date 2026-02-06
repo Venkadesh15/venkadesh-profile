@@ -4,11 +4,11 @@ import profilePhoto from '@/assets/profile-photo.jpg';
 const socialLinks = [
   { icon: Github, href: 'https://github.com/venkadesh15', label: 'GitHub' },
   { icon: Linkedin, href: 'https://linkedin.com/in/venkadesh-k-2003ai', label: 'LinkedIn' },
-  { icon: Mail, href: 'mailto:collegevenkadesh@gmail.com', label: 'Email' },
+  { icon: Mail, href: 'mailto:venkadeshkaruppaiyan@gmail.com', label: 'Email' },
 ];
 
 const contactDetails = [
-  { icon: Mail, label: 'Email', value: 'collegevenkadesh@gmail.com' },
+  { icon: Mail, label: 'Email', value: 'venkadeshkaruppaiyan@gmail.com' },
   { icon: Phone, label: 'Phone', value: '+91 8925324110' },
   { icon: Calendar, label: 'Birthday', value: 'January 15, 2003' },
   { icon: MapPin, label: 'Location', value: 'Mayiladuthurai, TN' },

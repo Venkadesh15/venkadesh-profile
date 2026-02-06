@@ -124,7 +124,7 @@ const Hero = () => {
           {[
             { icon: Github, href: 'https://github.com/venkadesh15', label: 'GitHub' },
             { icon: Linkedin, href: 'https://linkedin.com/in/venkadesh-k-2003ai', label: 'LinkedIn' },
-            { icon: Mail, href: 'mailto:collegevenkadesh@gmail.com', label: 'Email' },
+            { icon: Mail, href: 'mailto:venkadeshkaruppaiyan@gmail.com', label: 'Email' },
           ].map((social) => (
             <a
               key={social.label}
