@@ -69,7 +69,7 @@ const About = () => {
             {/* Contact Cards */}
             <div className="grid grid-cols-2 gap-4">
               {[
-                { icon: Mail, label: 'Email', value: 'collegevenkadesh@gmail.com' },
+                { icon: Mail, label: 'Email', value: 'venkadeshkaruppaiyan@gmail.com' },
                 { icon: Phone, label: 'Phone', value: '+91 8925324110' },
                 { icon: MapPin, label: 'Location', value: 'Mayiladuthurai, TN' },
                 { icon: Calendar, label: 'DOB', value: '15-01-2003' },

@@ -13,7 +13,7 @@ const tabs = [
 
 const TabNavigation = ({ activeTab, onTabChange }: TabNavigationProps) => {
   return (
-    <nav className="flex flex-wrap justify-center lg:justify-end gap-2 mb-8">
+    <nav className="flex flex-wrap justify-center lg:justify-start gap-2">
       {tabs.map((tab) => (
         <button
           key={tab.id}

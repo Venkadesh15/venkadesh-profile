@@ -56,7 +56,7 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    { icon: Mail, label: 'Email', value: 'collegevenkadesh@gmail.com', href: 'mailto:collegevenkadesh@gmail.com' },
+    { icon: Mail, label: 'Email', value: 'venkadeshkaruppaiyan@gmail.com', href: 'mailto:venkadeshkaruppaiyan@gmail.com' },
     { icon: Phone, label: 'Phone', value: '+91 8925324110', href: 'tel:+918925324110' },
     { icon: MapPin, label: 'Location', value: 'Mayiladuthurai - 609805', href: '#' },
   ];
