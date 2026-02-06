@@ -30,12 +30,12 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background py-8 px-4 lg:py-12 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col lg:flex-row gap-8">
+        <div className="flex flex-col lg:flex-row gap-8 lg:items-start">
           {/* Sidebar - Profile Card */}
           <Sidebar />
 
           {/* Main Content */}
-          <main className="flex-1 min-w-0">
+          <main className="flex-1 min-w-0 relative z-0">
             {/* Tab Navigation */}
             <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
 
