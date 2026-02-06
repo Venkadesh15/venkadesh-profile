@@ -16,7 +16,7 @@ const contactDetails = [
 
 const Sidebar = () => {
   return (
-    <aside className="profile-card sticky top-8 w-full lg:w-80 flex-shrink-0">
+    <aside className="profile-card lg:sticky lg:top-8 w-full lg:w-80 flex-shrink-0 h-fit">
       {/* Profile Image */}
       <div className="text-center mb-6">
         <div className="w-32 h-32 mx-auto rounded-2xl overflow-hidden border-4 border-primary/20 mb-4">
