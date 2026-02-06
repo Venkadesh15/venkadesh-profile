@@ -17,6 +17,18 @@ const contactDetails = [
 const Sidebar = () => {
   return (
     <aside className="profile-card lg:sticky lg:top-8 w-full lg:w-80 flex-shrink-0 h-fit">
+      {/* Hire Me Button - Top */}
+      <a
+        href="#contact"
+        onClick={(e) => {
+          e.preventDefault();
+          document.dispatchEvent(new CustomEvent('changeTab', { detail: 'contact' }));
+        }}
+        className="block w-full mb-6 py-3 px-6 bg-foreground text-background font-semibold rounded-xl text-center transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:scale-[1.02] hover:shadow-lg"
+      >
+        Hire Me
+      </a>
+
       {/* Profile Image */}
       <div className="text-center mb-6">
         <div className="w-32 h-32 mx-auto rounded-2xl overflow-hidden border-4 border-primary/20 mb-4">
