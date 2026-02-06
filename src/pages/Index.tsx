@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Sidebar from '@/components/Sidebar';
 import TabNavigation from '@/components/TabNavigation';
 import AboutTab from '@/components/tabs/AboutTab';
@@ -9,6 +9,16 @@ import ContactTab from '@/components/tabs/ContactTab';
 
 const Index = () => {
   const [activeTab, setActiveTab] = useState('about');
+
+  // Listen for tab change events from Sidebar
+  useEffect(() => {
+    const handleTabChange = (e: CustomEvent<string>) => {
+      setActiveTab(e.detail);
+    };
+    
+    document.addEventListener('changeTab', handleTabChange as EventListener);
+    return () => document.removeEventListener('changeTab', handleTabChange as EventListener);
+  }, []);
 
   const renderTabContent = () => {
     switch (activeTab) {
