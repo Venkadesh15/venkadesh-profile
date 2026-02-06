@@ -136,20 +136,21 @@ const ResumeTab = () => {
         <div>
           <h3 className="text-lg font-bold text-foreground mb-6">My Skills</h3>
           
-          <div className="space-y-5">
+          <div className="space-y-4">
             {skills.map((skill, index) => (
-              <div key={skill.name} className="skill-item">
-                <div className="flex justify-between items-center mb-2">
-                  <span className="font-medium text-foreground">{skill.name}</span>
+              <div 
+                key={skill.name} 
+                className="skill-item"
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
+                <div className="flex justify-between items-center mb-3">
+                  <span className="font-semibold text-foreground">{skill.name}</span>
                   <span className="text-sm font-bold text-primary">{skill.level}%</span>
                 </div>
                 <div className="progress-bar">
                   <div 
                     className="progress-fill"
-                    style={{ 
-                      width: `${skill.level}%`,
-                      animationDelay: `${index * 100}ms`
-                    }}
+                    style={{ '--progress-width': `${skill.level}%` } as React.CSSProperties}
                   />
                 </div>
               </div>
