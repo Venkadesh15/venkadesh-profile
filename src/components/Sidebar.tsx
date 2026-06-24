@@ -9,9 +9,9 @@ const socialLinks = [
 
 const contactDetails = [
   { icon: Mail, label: 'Email', value: 'venkadeshkaruppaiyan@gmail.com' },
-  { icon: Phone, label: 'Phone', value: '+91 8925324110' },
+  { icon: Phone, label: 'Phone', value: '+91 95142 89251' },
   { icon: Calendar, label: 'Birthday', value: 'January 15, 2003' },
-  { icon: MapPin, label: 'Location', value: 'Mayiladuthurai, TN' },
+  { icon: MapPin, label: 'Location', value: 'Mayiladuthurai - 609805, TN' },
 ];
 
 const Sidebar = () => {

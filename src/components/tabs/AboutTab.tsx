@@ -4,22 +4,22 @@ const services = [
   {
     icon: Brain,
     title: 'Machine Learning',
-    description: 'Building predictive models using supervised and unsupervised learning techniques for real-world applications.',
+    description: 'Designing supervised and unsupervised models — from feature engineering to hyperparameter tuning — for production-ready predictions.',
   },
   {
     icon: BarChart3,
     title: 'Data Visualization',
-    description: 'Creating interactive dashboards and visualizations using Power BI, Tableau, and Python libraries.',
+    description: 'Crafting interactive dashboards in Power BI, Tableau, and Matplotlib that turn raw numbers into clear, decision-ready stories.',
   },
   {
     icon: Database,
     title: 'Data Analysis',
-    description: 'Extracting insights from complex datasets using Python, SQL, and statistical analysis methods.',
+    description: 'End-to-end EDA with Python, Pandas, NumPy, and SQL — cleaning, transforming, and uncovering patterns hidden in complex datasets.',
   },
   {
     icon: TrendingUp,
     title: 'Deep Learning',
-    description: 'Implementing neural networks for tasks like voice detection, image classification, and NLP.',
+    description: 'Building CNN, LSTM, and neural network architectures with TensorFlow & Keras for voice, vision, and sequence problems.',
   },
 ];
 
@@ -27,33 +27,37 @@ const AboutTab = () => {
   return (
     <div className="animate-fade-in-up">
       <h2 className="section-title mb-8">About Me</h2>
-      
+
       <p className="text-muted-foreground leading-relaxed mb-6">
-        I'm a passionate <span className="text-primary font-semibold">Data Scientist</span> and final-year 
-        <span className="text-foreground font-medium"> B.Tech AI & Data Science</span> student (Batch 2022–2026) 
-        with demonstrated expertise in data analysis, machine learning, and predictive modeling through 
-        hands-on internships and impactful projects.
+        I'm <span className="text-foreground font-semibold">Venkadesh K</span>, a final-year
+        <span className="text-primary font-semibold"> B.Tech Artificial Intelligence & Data Science</span> student
+        (Batch 2022–2026) at Dhanalakshmi Srinivasan Engineering College, Perambalur — passionate about turning
+        data into intelligent, real-world solutions.
       </p>
-      
+
+      <p className="text-muted-foreground leading-relaxed mb-6">
+        With hands-on experience from two data science internships at <span className="text-foreground font-medium">Altair (AICTE & EduSkills)</span> and
+        <span className="text-foreground font-medium"> Internship Studio</span>, I've built end-to-end data workflows —
+        cleaning, feature engineering, model development, evaluation, and dashboarding — across Python, SQL, Excel, and Power BI.
+      </p>
+
       <p className="text-muted-foreground leading-relaxed mb-8">
-        Proficient in <span className="text-foreground font-medium">Python, SQL, TensorFlow/Keras, Pandas, and Power BI</span>, 
-        with a proven ability to transform complex datasets into actionable business insights. 
-        Passionate about solving real-world problems using AI and continuously expanding technical skills 
-        to deliver data-driven solutions that create measurable impact.
+        I'm actively seeking <span className="text-foreground font-medium">entry-level roles in Data Science, Data Analytics,
+        Machine Learning, and related IT positions</span> where I can contribute measurable impact while continuing to grow as an engineer.
       </p>
 
       {/* What I'm Doing */}
       <h3 className="text-xl font-bold text-foreground mb-6">What I'm Doing</h3>
-      
+
       <div className="grid sm:grid-cols-2 gap-4">
         {services.map((service, index) => (
-          <div 
-            key={service.title} 
-            className="service-card"
+          <div
+            key={service.title}
+            className="service-card group"
             style={{ animationDelay: `${index * 100}ms` }}
           >
             <div className="flex items-start gap-4">
-              <div className="icon-box-lg flex-shrink-0">
+              <div className="icon-box-lg flex-shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
                 <service.icon className="w-7 h-7 text-primary" />
               </div>
               <div>

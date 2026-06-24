@@ -6,8 +6,8 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mjknnwgk';
 
 const contactInfo = [
   { icon: Mail, label: 'Email', value: 'venkadeshkaruppaiyan@gmail.com', href: 'mailto:venkadeshkaruppaiyan@gmail.com' },
-  { icon: Phone, label: 'Phone', value: '+91 8925324110', href: 'tel:+918925324110' },
-  { icon: MapPin, label: 'Location', value: 'Mayiladuthurai, Tamil Nadu', href: '#' },
+  { icon: Phone, label: 'Phone', value: '+91 95142 89251', href: 'tel:+919514289251' },
+  { icon: MapPin, label: 'Location', value: 'Mayiladuthurai - 609805, Tamil Nadu', href: '#' },
 ];
 
 const socialLinks = [
