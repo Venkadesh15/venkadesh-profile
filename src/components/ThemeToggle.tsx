@@ -1,6 +1,7 @@
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
+import { Button } from '@/components/ui/button';
 
 const ThemeToggle = () => {
   const { theme, setTheme } = useTheme();
@@ -13,24 +14,28 @@ const ThemeToggle = () => {
 
   if (!mounted) {
     return (
-      <button className="p-2.5 rounded-xl bg-muted border border-border transition-all">
-        <Sun className="w-5 h-5 text-muted-foreground" />
-      </button>
+      <Button type="button" variant="outline" size="icon" className="theme-toggle" aria-label="Switch color theme">
+        <Sun className="h-5 w-5 text-muted-foreground" />
+      </Button>
     );
   }
 
   return (
-    <button
+    <Button
+      type="button"
+      variant="outline"
+      size="icon"
       onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-      className="p-2.5 rounded-xl bg-muted border border-border hover:border-primary hover:bg-primary/10 transition-all duration-300"
-      aria-label="Toggle theme"
+      className="theme-toggle transition-all duration-300 hover:border-primary hover:bg-primary/10"
+      aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+      title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
     >
       {theme === 'dark' ? (
-        <Sun className="w-5 h-5 text-primary" />
+        <Sun className="h-5 w-5 text-primary" />
       ) : (
-        <Moon className="w-5 h-5 text-foreground" />
+        <Moon className="h-5 w-5 text-foreground" />
       )}
-    </button>
+    </Button>
   );
 };
 

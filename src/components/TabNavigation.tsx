@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button';
+
 interface TabNavigationProps {
   activeTab: string;
   onTabChange: (tab: string) => void;
@@ -13,15 +15,19 @@ const tabs = [
 
 const TabNavigation = ({ activeTab, onTabChange }: TabNavigationProps) => {
   return (
-    <nav className="flex flex-wrap justify-center lg:justify-start gap-2">
+    <nav className="tab-navigation" aria-label="Portfolio sections">
       {tabs.map((tab) => (
-        <button
+        <Button
           key={tab.id}
+          type="button"
+          variant={activeTab === tab.id ? 'default' : 'ghost'}
+          size="default"
           onClick={() => onTabChange(tab.id)}
           className={`nav-tab ${activeTab === tab.id ? 'active' : ''}`}
+          aria-current={activeTab === tab.id ? 'page' : undefined}
         >
           {tab.label}
-        </button>
+        </Button>
       ))}
     </nav>
   );

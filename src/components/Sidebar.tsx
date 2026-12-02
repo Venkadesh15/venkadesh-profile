@@ -1,5 +1,6 @@
-import { MapPin, Mail, Phone, Calendar, Github, Linkedin, Download } from 'lucide-react';
+import { MapPin, Mail, Phone, Calendar, Github, Linkedin, Download, ArrowUpRight } from 'lucide-react';
 import profilePhoto from '@/assets/profile-photo.jpg';
+import { Button } from '@/components/ui/button';
 
 const socialLinks = [
   { icon: Github, href: 'https://github.com/venkadesh15', label: 'GitHub' },
@@ -18,16 +19,17 @@ const Sidebar = () => {
   return (
     <aside className="profile-card lg:sticky lg:top-8 w-full lg:w-80 flex-shrink-0 h-fit">
       {/* Hire Me Button - Top */}
-      <a
-        href="#contact"
-        onClick={(e) => {
-          e.preventDefault();
-          document.dispatchEvent(new CustomEvent('changeTab', { detail: 'contact' }));
-        }}
-        className="block w-full mb-6 py-3 px-6 bg-foreground text-background font-semibold rounded-xl text-center transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:scale-[1.02] hover:shadow-lg"
-      >
-        Hire Me
-      </a>
+      <Button asChild className="mb-6 w-full rounded-lg font-semibold">
+        <a
+          href="#contact"
+          onClick={(e) => {
+            e.preventDefault();
+            document.dispatchEvent(new CustomEvent('changeTab', { detail: 'contact' }));
+          }}
+        >
+          Hire Me <ArrowUpRight className="h-4 w-4" />
+        </a>
+      </Button>
 
       {/* Profile Image */}
       <div className="text-center mb-6">
@@ -60,7 +62,9 @@ const Sidebar = () => {
             </div>
             <div className="min-w-0">
               <p className="text-xs text-muted-foreground uppercase tracking-wider">{item.label}</p>
-              <p className="text-sm font-medium text-foreground truncate">{item.value}</p>
+              <p className={`text-sm font-medium leading-5 text-foreground ${item.label === 'Email' ? 'break-all' : 'break-words'}`}>
+                {item.value}
+              </p>
             </div>
           </div>
         ))}
@@ -86,14 +90,12 @@ const Sidebar = () => {
       </div>
 
       {/* Download Resume Button */}
-      <a
-        href="/resume/VENKADESH_K_resume.pdf"
-        download
-        className="btn-primary w-full mt-6 flex items-center justify-center gap-2"
-      >
-        <Download className="w-4 h-4" />
-        Download Resume
-      </a>
+      <Button asChild className="btn-primary mt-6 w-full">
+        <a href="/resume/VENKADESH_K_resume.pdf" download className="flex items-center justify-center gap-2">
+          <Download className="h-4 w-4" />
+          Download Resume
+        </a>
+      </Button>
     </aside>
   );
 };

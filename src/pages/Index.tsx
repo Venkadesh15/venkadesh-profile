@@ -39,7 +39,7 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background py-8 px-4 lg:py-12 lg:px-8">
+    <div className="portfolio-shell min-h-screen px-4 py-8 lg:px-8 lg:py-12">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col lg:flex-row gap-8 lg:items-start">
           {/* Sidebar - Profile Card */}
@@ -48,7 +48,7 @@ const Index = () => {
           {/* Main Content */}
           <main className="flex-1 min-w-0 relative z-0">
             {/* Header with Tab Navigation and Theme Toggle */}
-            <div className="flex items-center justify-between gap-4 mb-8">
+            <div className="portfolio-header mb-8">
               <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
               <ThemeToggle />
             </div>
