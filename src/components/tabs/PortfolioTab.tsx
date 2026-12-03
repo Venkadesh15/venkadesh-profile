@@ -6,44 +6,47 @@ const categories = ['All', 'Machine Learning', 'Data Analytics', 'Business Intel
 
 const projects = [
   {
-    title: 'Fake Voice Detection',
-    category: 'Machine Learning',
-    description: 'Classifies genuine and AI-generated speech using audio features such as MFCCs and spectrograms, comparing classical machine-learning models with CNN and LSTM approaches.',
-    techStack: ['Python', 'Librosa', 'Scikit-learn', 'TensorFlow', 'CNN / LSTM'],
-    icon: Brain,
-    github: 'https://github.com/Venkadesh15/Fake-Voice-Detection-Using-Machine-Learning-and-Deep-Learning',
-  },
-  {
-    title: 'Marketing Campaign Performance Insights',
+    title: 'Country-Wise E-Commerce Sales & Supply Chain Analysis',
     category: 'Data Analytics',
-    description: 'Explores campaign ROI, conversion rates, acquisition cost, customer segments, channel effectiveness, engagement patterns, and geographic performance through visual analysis.',
-    techStack: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
+    date: 'Dec 2026',
+    description: 'Analyzes 200K+ records across sales, customer behavior, product demand, and delivery outcomes. Combines 15 Python visualizations with Power BI dashboards and DAX KPIs for country-level comparison.',
+    techStack: ['Python', 'Pandas', 'Plotly', 'Power BI', 'DAX'],
     icon: BarChart3,
-    github: 'https://github.com/Venkadesh15/Marketing-Campaign-Performance-Insights',
+    github: 'https://github.com/Venkadesh15/Country-Wise-E-Commerce-Sales-and-Supply-Chain-Analysis',
   },
   {
-    title: 'Brazilian E-Commerce Marketplace Analysis',
+    title: 'Brazilian E-Commerce Marketplace Sales Analysis',
     category: 'Business Intelligence',
-    description: 'Cleans and transforms marketplace data in Excel, organizes it into a star-schema model, and builds DAX measures for Power BI analysis.',
-    techStack: ['Excel', 'Power BI', 'DAX', 'Data Modeling'],
+    date: 'Aug 2026',
+    description: 'Built an interactive Power BI analysis on 1M+ marketplace records, tracking $14.8M in sales, 99K orders, and a $150.04 average order value. Identified Health & Beauty as the leading category at $1.38M.',
+    techStack: ['Excel', 'Power Query', 'Power BI', 'DAX'],
     icon: Database,
     github: 'https://github.com/Venkadesh15/BRAZILIAN-E-COMMERCE-MARKETPLACE-SALES-ANALYSIS',
   },
   {
-    title: 'Smart City Bike Sharing Dashboard',
+    title: 'Smart City Bike Sharing Data Analysis',
     category: 'Business Intelligence',
-    description: 'Models bike-station capacity and availability across city networks, with Power Query ETL, a star schema, DAX measures, maps, KPI cards, and interactive slicers.',
-    techStack: ['Power BI', 'Power Query', 'DAX', 'Excel'],
+    date: 'Aug 2026',
+    description: 'Created a Power BI dashboard from bike-sharing data across 3,000 stations, using a star-schema model and DAX KPIs to track 57K total stands, 32K available stands, and 20K available bikes.',
+    techStack: ['Power BI', 'Power Query', 'Excel', 'DAX'],
     icon: TrendingUp,
     github: 'https://github.com/Venkadesh15/Smart-City-Bike-Sharing-Data-Analysis',
   },
   {
-    title: 'Taxi Trip Data Analysis',
+    title: 'Taxi Data Analysis Using Python',
     category: 'Data Analytics',
-    description: 'Cleans and explores trip records to reveal fare, distance, pickup-area, and payment patterns using statistical summaries and clear visualizations.',
+    description: 'Cleans trip records, handles missing values, and uses exploratory analysis and 10 visualizations to examine fare trends, trip distances, pickup areas, and payment behavior.',
     techStack: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
     icon: BarChart3,
     github: 'https://github.com/Venkadesh15/Taxi-Data-Analysis-Using-Python',
+  },
+  {
+    title: 'India Economic Growth & GDP Analysis',
+    category: 'Business Intelligence',
+    description: 'An interactive Power BI dashboard exploring GDP trends, state-wise GSDP, growth, quarterly performance, and sector-wise gross value added.',
+    techStack: ['Power BI', 'Power Query', 'DAX', 'Excel', 'Data Modeling'],
+    icon: BarChart3,
+    github: 'https://github.com/Venkadesh15/India-Economic-Growth-GDP-Analysis-2011-2026-',
   },
 ];
 
@@ -96,6 +99,7 @@ const PortfolioTab = () => {
 
             <div className="flex flex-1 flex-col p-5">
               <h3 className="mb-2 font-semibold leading-snug text-foreground">{project.title}</h3>
+              {project.date && <p className="mb-2 text-xs font-medium text-primary">{project.date}</p>}
               <p className="mb-4 line-clamp-3 text-sm text-muted-foreground">
                 {project.description}
               </p>

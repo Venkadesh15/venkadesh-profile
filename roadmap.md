@@ -1,5 +1,5 @@
 # Portfolio update roadmap
 
-- [ ] Polish the existing portfolio UI while preserving its sections and gold-accented theme.
-- [ ] Review Venkadesh's public GitHub repositories and align portfolio project details with verified work.
-- [ ] Verify desktop and mobile layouts, then commit the completed changes.
+- [ ] Replace the downloadable resume with the newly uploaded Data Analyst resume.
+- [ ] Update the profile, summary, skills, education, and featured projects using the resume and verified GitHub repositories.
+- [ ] Verify the portfolio and resume download, then commit the changes.

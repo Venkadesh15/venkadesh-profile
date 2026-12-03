@@ -3,23 +3,23 @@ import { Brain, BarChart3, Database, TrendingUp } from 'lucide-react';
 const services = [
   {
     icon: Brain,
-    title: 'Machine Learning',
-    description: 'Designing supervised and unsupervised models — from feature engineering to hyperparameter tuning — for production-ready predictions.',
+    title: 'Exploratory Data Analysis',
+    description: 'Using Python and SQL to clean, explore, and interpret large datasets, then surface patterns that support practical decisions.',
   },
   {
     icon: BarChart3,
-    title: 'Data Visualization',
-    description: 'Crafting interactive dashboards in Power BI, Tableau, and Matplotlib that turn raw numbers into clear, decision-ready stories.',
+    title: 'Business Intelligence',
+    description: 'Building Power BI reports with Power Query and DAX to track sales, customer behavior, delivery performance, and KPIs.',
   },
   {
     icon: Database,
-    title: 'Data Analysis',
-    description: 'End-to-end EDA with Python, Pandas, NumPy, and SQL — cleaning, transforming, and uncovering patterns hidden in complex datasets.',
+    title: 'Data Preparation & Modeling',
+    description: 'Preparing reliable analysis-ready data and organizing related information with clear, star-schema data models.',
   },
   {
     icon: TrendingUp,
-    title: 'Deep Learning',
-    description: 'Building CNN, LSTM, and neural network architectures with TensorFlow & Keras for voice, vision, and sequence problems.',
+    title: 'Analytical Reporting',
+    description: 'Communicating findings through concise visualizations, KPI reporting, and well-documented analysis using Python, Excel, and Power BI.',
   },
 ];
 
@@ -29,21 +29,23 @@ const AboutTab = () => {
       <h2 className="section-title mb-8">About Me</h2>
 
       <p className="text-muted-foreground leading-relaxed mb-6">
-        I'm <span className="text-foreground font-semibold">Venkadesh K</span>, a final-year
-        <span className="text-primary font-semibold"> B.Tech Artificial Intelligence & Data Science</span> student
-        (Batch 2022–2026) at Dhanalakshmi Srinivasan Engineering College, Perambalur — passionate about turning
-        data into intelligent, real-world solutions.
+        I'm <span className="text-foreground font-semibold">Venkadesh K</span>, an entry-level
+        <span className="text-primary font-semibold"> Data Analyst</span> and 2026 B.Tech graduate in Artificial Intelligence
+        and Data Science from Dhanalakshmi Srinivasan Engineering College. I graduated with an 8.1/10 CGPA and use Python,
+        SQL, Power BI, and Excel to turn complex data into clear, decision-ready insights.
       </p>
 
       <p className="text-muted-foreground leading-relaxed mb-6">
-        With hands-on experience from two data science internships at <span className="text-foreground font-medium">Altair (AICTE & EduSkills)</span> and
-        <span className="text-foreground font-medium"> Internship Studio</span>, I've built end-to-end data workflows —
-        cleaning, feature engineering, model development, evaluation, and dashboarding — across Python, SQL, Excel, and Power BI.
+        My projects cover e-commerce sales, customer behavior, and supply-chain performance—from exploratory analysis of
+        200K-row datasets to Power BI reporting on more than one million records. I build repeatable workflows for data
+        cleaning, analysis, data modeling, KPI development, and dashboard reporting.
       </p>
 
       <p className="text-muted-foreground leading-relaxed mb-8">
-        I'm actively seeking <span className="text-foreground font-medium">entry-level roles in Data Science, Data Analytics,
-        Machine Learning, and related IT positions</span> where I can contribute measurable impact while continuing to grow as an engineer.
+        Alongside project work, I gained practical experience through data science internships with
+        <span className="text-foreground font-medium"> Altair (AICTE & EduSkills)</span> and
+        <span className="text-foreground font-medium"> Internship Studio</span>. I'm seeking an entry-level data analyst
+        opportunity where I can contribute thoughtful analysis and communicate findings clearly.
       </p>
 
       {/* What I'm Doing */}

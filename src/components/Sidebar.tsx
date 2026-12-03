@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 
 const socialLinks = [
   { icon: Github, href: 'https://github.com/venkadesh15', label: 'GitHub' },
-  { icon: Linkedin, href: 'https://linkedin.com/in/venkadesh-k-2003ai', label: 'LinkedIn' },
+  { icon: Linkedin, href: 'https://linkedin.com/in/venkadesh15', label: 'LinkedIn' },
   { icon: Mail, href: 'mailto:venkadeshkaruppaiyan@gmail.com', label: 'Email' },
 ];
 
@@ -46,7 +46,7 @@ const Sidebar = () => {
         </h1>
         
         <span className="inline-block px-4 py-1.5 bg-muted rounded-lg text-sm font-medium text-muted-foreground">
-          Data Scientist
+          Data Analyst
         </span>
       </div>
 

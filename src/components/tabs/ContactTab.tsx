@@ -12,7 +12,7 @@ const contactInfo = [
 
 const socialLinks = [
   { icon: Github, href: 'https://github.com/venkadesh15', label: 'GitHub' },
-  { icon: Linkedin, href: 'https://linkedin.com/in/venkadesh-k-2003ai', label: 'LinkedIn' },
+  { icon: Linkedin, href: 'https://linkedin.com/in/venkadesh15', label: 'LinkedIn' },
 ];
 
 const ContactTab = () => {

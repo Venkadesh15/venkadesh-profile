@@ -19,52 +19,48 @@ const education = [
   {
     degree: 'B.Tech — Artificial Intelligence & Data Science',
     institution: 'Dhanalakshmi Srinivasan Engineering College, Perambalur',
-    duration: 'Sep 2022 – Apr 2026',
+    duration: 'Sep 2022 – May 2026',
     grade: 'CGPA: 8.1 / 10',
-    coursework: 'Machine Learning, Deep Learning, Data Warehousing, DSA, Probability & Statistics, SQL, Excel for Data Analysis',
+    coursework: 'Artificial Intelligence, Data Science, Machine Learning, Python, SQL, and Data Analysis',
   },
 ];
 
 const skillGroups = [
   {
     icon: Code2,
-    title: 'Programming',
-    items: ['Python', 'SQL'],
+    title: 'Data Analytics',
+    items: ['Exploratory Data Analysis', 'Data Visualization', 'Business Intelligence', 'Reporting', 'KPI Development'],
   },
   {
     icon: Library,
-    title: 'Libraries & Frameworks',
-    items: ['Pandas', 'NumPy', 'Scikit-learn', 'Matplotlib', 'TensorFlow', 'Keras'],
+    title: 'Data Preparation & Modeling',
+    items: ['Data Cleaning', 'Data Preprocessing', 'Data Modeling', 'Star Schema'],
   },
   {
     icon: BarChart3,
-    title: 'Data Analysis & Visualization',
-    items: ['Excel', 'Power BI', 'Tableau'],
+    title: 'Programming & Databases',
+    items: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Plotly', 'SQL', 'MySQL', 'Joins', 'CTEs', 'Window Functions'],
   },
   {
     icon: Sparkles,
-    title: 'Soft Skills',
-    items: ['Problem-Solving', 'Analytical Thinking', 'Continuous Learning', 'Teamwork'],
+    title: 'BI Tools & Professional Skills',
+    items: ['Power BI', 'Power Query', 'DAX', 'Excel', 'PivotTables', 'XLOOKUP', 'VLOOKUP', 'Jupyter', 'Google Colab', 'MySQL Workbench', 'Git', 'GitHub', 'Problem-Solving', 'Communication', 'Documentation'],
   },
 ];
 
-const proficiency = [
-  { name: 'Python', level: 90 },
-  { name: 'SQL / MySQL', level: 85 },
-  { name: 'Machine Learning', level: 85 },
-  { name: 'Deep Learning', level: 80 },
-  { name: 'Power BI / Tableau', level: 85 },
-  { name: 'Pandas / NumPy', level: 90 },
+const analysisHighlights = [
+  { value: '1M+', label: 'records in the largest analysis' },
+  { value: '200K+', label: 'rows in the supply-chain project' },
+  { value: '15', label: 'visualizations in the country analysis' },
+  { value: '5', label: 'featured public GitHub projects' },
 ];
 
 const certifications = [
+  { title: 'AI-Driven Data Analytics — Entri Elevate', date: 'May–Dec 2026 · In progress' },
   { title: 'NPTEL — Data Analytics with Python', date: 'Jan–Apr 2025', url: 'https://archive.nptel.ac.in/content/noc/NOC25/SEM1/Ecertificates/106/noc25-cs17/Course/NPTEL25CS17S115450011104287029.pdf' },
   { title: 'Altair + AICTE Data Science Internship', date: '2025', url: 'https://aictecert.eduskillsfoundation.org/pages/home/verify.php?cert=8c834ffcac2a3ba7ef357b1f1e0d5417' },
   { title: 'Internship Studio — Data Science', date: '2024', url: 'https://cit2.internshipstudio.com/certificates/validate_certificate.php?verify=ISDSCI497206' },
   { title: 'AWS Academy — Cloud Foundations', date: 'Apr 2024', url: 'https://www.credly.com/go/R8PtRmnL' },
-  { title: 'National Workshop — Database & Data Analytics (20 Hrs)', date: 'Apr 2024', url: '#' },
-  { title: 'CSC — Honour Diploma in Computer Application (HDCA)', date: '2019–20', url: '#' },
-  { title: 'CSC — Honour Diploma in Computer Programming (HDCP)', date: '2021–22', url: '#' },
 ];
 
 const ResumeTab = () => {
@@ -144,23 +140,30 @@ const ResumeTab = () => {
             </div>
 
             <div className="space-y-2">
-              {certifications.map((cert, index) => (
-                <a
-                  key={index}
-                  href={cert.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-3 p-3 bg-muted/50 rounded-xl border border-border hover:border-primary/40 hover:bg-primary/5 transition-all group"
-                >
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors truncate">
-                      {cert.title}
-                    </p>
-                    <p className="text-xs text-muted-foreground mt-0.5">{cert.date}</p>
+              {certifications.map((cert) => {
+                const content = (
+                  <>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors truncate">
+                        {cert.title}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-0.5">{cert.date}</p>
+                    </div>
+                    {cert.url && <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0" />}
+                  </>
+                );
+                const className = 'flex items-center justify-between gap-3 p-3 bg-muted/50 rounded-xl border border-border hover:border-primary/40 hover:bg-primary/5 transition-all group';
+
+                return cert.url ? (
+                  <a key={cert.title} href={cert.url} target="_blank" rel="noopener noreferrer" className={className}>
+                    {content}
+                  </a>
+                ) : (
+                  <div key={cert.title} className={className}>
+                    {content}
                   </div>
-                  <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0" />
-                </a>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
@@ -198,26 +201,14 @@ const ResumeTab = () => {
             </div>
           </div>
 
-          {/* Proficiency Bars */}
+          {/* Verified Portfolio Highlights */}
           <div>
-            <h3 className="text-lg font-bold text-foreground mb-6">Proficiency</h3>
-            <div className="space-y-4">
-              {proficiency.map((skill, index) => (
-                <div
-                  key={skill.name}
-                  className="skill-item"
-                  style={{ animationDelay: `${index * 100}ms` }}
-                >
-                  <div className="flex justify-between items-center mb-3">
-                    <span className="font-semibold text-foreground">{skill.name}</span>
-                    <span className="text-sm font-bold text-primary">{skill.level}%</span>
-                  </div>
-                  <div className="progress-bar">
-                    <div
-                      className="progress-fill"
-                      style={{ '--progress-width': `${skill.level}%` } as React.CSSProperties}
-                    />
-                  </div>
+            <h3 className="text-lg font-bold text-foreground mb-6">Project Highlights</h3>
+            <div className="grid grid-cols-2 gap-3">
+              {analysisHighlights.map((highlight) => (
+                <div key={highlight.label} className="rounded-xl border border-border bg-muted/50 p-4">
+                  <p className="text-2xl font-bold text-primary">{highlight.value}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{highlight.label}</p>
                 </div>
               ))}
             </div>
